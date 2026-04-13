@@ -36,7 +36,7 @@ export async function checkVersion() {
 
   store.setState(
     produce(state => {
-      const { latest, url } = data;
+      const { latest, url } = data as any;
       const lastCheck = getItem(VERSION_CHECK);
 
       const hasUpdate = !!(latest && lastCheck?.version !== latest && semver.gt(latest, current));
