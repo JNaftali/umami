@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "umami",
+  "compatibility_date": "2026-04-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "umami",
+      "database_name": "umami",
+      "database_id": "040671bc-8b5c-466f-803a-07bafca44e1c",
+    },
+  ],
+}
