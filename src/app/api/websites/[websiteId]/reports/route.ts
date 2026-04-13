@@ -8,7 +8,6 @@ import { getReports } from '@/queries/prisma';
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ websiteId: string }> },
-  filters: { type: string },
 ) {
   const schema = z.object({
     ...filterParams,
@@ -32,7 +31,6 @@ export async function GET(
     {
       where: {
         websiteId,
-        type: filters.type,
       },
     },
     {

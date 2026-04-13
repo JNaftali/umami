@@ -1,4 +1,11 @@
 'use client';
+
+declare global {
+  interface Window {
+    umami: any;
+  }
+}
+
 import { Button, Column, Grid, Heading } from '@umami/react-zen';
 import Link from 'next/link';
 import Script from 'next/script';

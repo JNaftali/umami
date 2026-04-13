@@ -59,7 +59,7 @@ async function batchInsertSessions(
 ): Promise<void> {
   for (let i = 0; i < data.length; i += BATCH_SIZE) {
     const batch = data.slice(i, i + BATCH_SIZE);
-    await prisma.session.createMany({ data: batch, skipDuplicates: true });
+    await prisma.session.createMany({ data: batch });
     if (verbose) {
       console.log(
         `  Inserted ${Math.min(i + BATCH_SIZE, data.length)}/${data.length} session records`,
@@ -75,7 +75,7 @@ async function batchInsertEvents(
 ): Promise<void> {
   for (let i = 0; i < data.length; i += BATCH_SIZE) {
     const batch = data.slice(i, i + BATCH_SIZE);
-    await prisma.websiteEvent.createMany({ data: batch, skipDuplicates: true });
+    await prisma.websiteEvent.createMany({ data: batch });
     if (verbose) {
       console.log(
         `  Inserted ${Math.min(i + BATCH_SIZE, data.length)}/${data.length} event records`,
@@ -91,7 +91,7 @@ async function batchInsertEventData(
 ): Promise<void> {
   for (let i = 0; i < data.length; i += BATCH_SIZE) {
     const batch = data.slice(i, i + BATCH_SIZE);
-    await prisma.eventData.createMany({ data: batch, skipDuplicates: true });
+    await prisma.eventData.createMany({ data: batch });
     if (verbose) {
       console.log(
         `  Inserted ${Math.min(i + BATCH_SIZE, data.length)}/${data.length} eventData records`,
@@ -107,7 +107,7 @@ async function batchInsertRevenue(
 ): Promise<void> {
   for (let i = 0; i < data.length; i += BATCH_SIZE) {
     const batch = data.slice(i, i + BATCH_SIZE);
-    await prisma.revenue.createMany({ data: batch, skipDuplicates: true });
+    await prisma.revenue.createMany({ data: batch });
     if (verbose) {
       console.log(
         `  Inserted ${Math.min(i + BATCH_SIZE, data.length)}/${data.length} revenue records`,
