@@ -13,6 +13,7 @@
       "binding": "umami",
       "database_name": "umami",
       "database_id": "040671bc-8b5c-466f-803a-07bafca44e1c",
+      "migrations_dir": "d1_migrations",
     },
   ],
 }

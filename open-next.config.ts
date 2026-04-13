@@ -1,2 +1,6 @@
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
-export default defineCloudflareConfig();
+
+export default {
+  ...defineCloudflareConfig(),
+  buildCommand: 'pnpm build-app-cf',
+};
