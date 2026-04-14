@@ -13,7 +13,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   let link: Link;
 
   if (redis.enabled) {
-    link = await redis.client.fetch(
+    link = await (await redis.getClient()).fetch(
       `link:${slug}`,
       async () => {
         return findLink({

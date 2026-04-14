@@ -26,7 +26,7 @@ export async function checkAuth(request: Request) {
   if (userId) {
     user = await getUser(userId);
   } else if (redis.enabled && authKey) {
-    const key = await redis.client.get(authKey);
+    const key = await (await redis.getClient()).get(authKey);
 
     if (key?.userId) {
       user = await getUser(key.userId);
@@ -56,10 +56,11 @@ export async function saveAuth(data: any, expire = 0) {
   const authKey = `auth:${getRandomChars(32)}`;
 
   if (redis.enabled) {
-    await redis.client.set(authKey, data);
+    const client = await redis.getClient();
+    await client.set(authKey, data);
 
     if (expire) {
-      await redis.client.expire(authKey, expire);
+      await client.expire(authKey, expire);
     }
   }
 

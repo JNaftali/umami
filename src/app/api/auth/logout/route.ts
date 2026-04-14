@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   if (redis.enabled) {
     const token = request.headers.get('authorization')?.split(' ')?.[1];
 
-    await redis.client.del(token);
+    await (await redis.getClient()).del(token);
   }
 
   return ok();

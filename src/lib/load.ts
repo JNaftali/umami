@@ -7,7 +7,7 @@ export async function fetchWebsite(websiteId: string): Promise<Website> {
   let website = null;
 
   if (redis.enabled) {
-    website = await redis.client.fetch(`website:${websiteId}`, () => getWebsite(websiteId), 86400);
+    website = await (await redis.getClient()).fetch(`website:${websiteId}`, () => getWebsite(websiteId), 86400);
   } else {
     website = await getWebsite(websiteId);
   }
@@ -23,7 +23,7 @@ export async function fetchSession(websiteId: string, sessionId: string): Promis
   let session = null;
 
   if (redis.enabled) {
-    session = await redis.client.fetch(
+    session = await (await redis.getClient()).fetch(
       `session:${sessionId}`,
       () => getWebsiteSession(websiteId, sessionId),
       86400,

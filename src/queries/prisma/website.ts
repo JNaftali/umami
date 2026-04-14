@@ -164,7 +164,7 @@ export async function resetWebsite(websiteId: string) {
     },
   ).then(async data => {
     if (cloudMode) {
-      await redis.client.set(
+      await (await redis.getClient()).set(
         `website:${websiteId}`,
         data.find(website => website.id),
       );
@@ -217,7 +217,7 @@ export async function deleteWebsite(websiteId: string) {
     },
   ).then(async data => {
     if (cloudMode) {
-      await redis.client.del(`website:${websiteId}`);
+      await (await redis.getClient()).del(`website:${websiteId}`);
     }
 
     return data;

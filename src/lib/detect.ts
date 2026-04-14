@@ -1,11 +1,19 @@
 import path from 'node:path';
 import { browserName, detectOS } from 'detect-browser';
 import ipaddr from 'ipaddr.js';
-import isLocalhost from 'is-localhost-ip';
 import maxmind from 'maxmind';
 import { UAParser } from 'ua-parser-js';
 import { getIpAddress, stripPort } from '@/lib/ip';
 import { safeDecodeURIComponent } from '@/lib/url';
+
+// Regex-based localhost/private IP check that works in all environments
+// (replaces `is-localhost-ip` which requires Node.js net/dgram modules)
+const LOCALHOST_RE =
+  /^(::f{4}:)?127(?:\.\d{1,3}){3}$|^::1$|^(:{2}f{4}:)?10(?:\.\d{1,3}){3}$|^(:{2}f{4}:)?(172\.1[6-9]|172\.2\d|172\.3[01])(?:\.\d{1,3}){2}$|^(:{2}f{4}:)?192\.168(?:\.\d{1,3}){2}$/i;
+
+function isLocalhost(ip: string): boolean {
+  return !ip || LOCALHOST_RE.test(ip);
+}
 
 const MAXMIND = 'maxmind';
 
@@ -62,7 +70,7 @@ function decodeHeader(s: string | undefined | null): string | undefined | null {
 
 export async function getLocation(ip: string = '', headers: Headers, hasPayloadIP: boolean) {
   // Ignore local ips
-  if (!ip || (await isLocalhost(ip))) {
+  if (isLocalhost(ip)) {
     return null;
   }
 

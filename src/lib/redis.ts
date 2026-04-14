@@ -1,9 +1,16 @@
-import { UmamiRedisClient } from '@umami/redis-client';
-
 const REDIS = 'redis';
 const enabled = !!process.env.REDIS_URL;
 
-function getClient() {
+async function getClient() {
+  if (!enabled) {
+    return null;
+  }
+
+  if (globalThis[REDIS]) {
+    return globalThis[REDIS];
+  }
+
+  const { UmamiRedisClient } = await import('@umami/redis-client');
   const redis = new UmamiRedisClient({ url: process.env.REDIS_URL });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -13,6 +20,4 @@ function getClient() {
   return redis;
 }
 
-const client = globalThis[REDIS] || getClient();
-
-export default { client, enabled };
+export default { enabled, getClient };

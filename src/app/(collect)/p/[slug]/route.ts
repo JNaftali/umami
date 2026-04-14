@@ -15,7 +15,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   let pixel: Pixel;
 
   if (redis.enabled) {
-    pixel = await redis.client.fetch(
+    pixel = await (await redis.getClient()).fetch(
       `pixel:${slug}`,
       async () => {
         return findPixel({

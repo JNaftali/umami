@@ -165,6 +165,7 @@ if (cloudMode) {
 /** @type {import('next').NextConfig} */
 export default {
   reactStrictMode: false,
+  transpilePackages: ['@prisma/client'],
   env: {
     basePath,
     cloudMode,
