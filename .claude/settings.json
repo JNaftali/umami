@@ -3,7 +3,15 @@
     "allow": [
       "WebFetch(domain:www.prisma.io)",
       "Bash(pnpm add:*)",
-      "Bash(pnpm prisma:*)"
+      "Bash(pnpm prisma:*)",
+      "Bash(pnpm build-cf:*)",
+      "Bash(pnpm dev-cf:*)",
+      "Read(//Users/josh/.wrangler/logs/**)",
+      "Bash(pnpm exec:*)",
+      "Bash(curl -s http://localhost:8787/api/config)",
+      "Bash(curl -s http://localhost:8787/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"umami\"}')",
+      "Bash(curl -sv http://localhost:8787/api/auth/login -X POST -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"umami\"}')",
+      "Read(//private/tmp/**)"
     ]
   }
 }
